@@ -6,7 +6,7 @@ import Combine
 // MARK: - Global logger
 class AppLog: ObservableObject {
     static let shared = AppLog()
-    private static let storageKey = "com.tiendat.appLog.entries"
+    private static let storageKey = "com.ngphw.appLog.entries"
     private static let maximumEntries = 500
 
     @Published var entries: [String] = [] {
