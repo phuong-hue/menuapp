@@ -47,7 +47,7 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build/DerivedData \
-            PRODUCT_BUNDLE_IDENTIFIER=com.tiendat.ipaproxy \
+            PRODUCT_BUNDLE_IDENTIFIER=com.ngphw.ipaproxy \
             PRODUCT_NAME=IpaProxy \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -74,7 +74,7 @@ jobs:
           ditto "$APP_PATH" build/ios/ipa/Payload/IpaProxy.app
 
           /usr/libexec/PlistBuddy \
-            -c "Set :CFBundleIdentifier com.tiendat.ipaproxy" \
+            -c "Set :CFBundleIdentifier com.ngphw.ipaproxy" \
             build/ios/ipa/Payload/IpaProxy.app/Info.plist
 
           cd build/ios/ipa
