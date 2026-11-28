@@ -24,7 +24,7 @@ workflows:
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build/DerivedData \
-            PRODUCT_BUNDLE_IDENTIFIER=com.tiendat.ipaproxy \
+            PRODUCT_BUNDLE_IDENTIFIER=com.ngphw.ipaproxy \
             PRODUCT_NAME=IpaProxy \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
@@ -51,7 +51,7 @@ workflows:
           ditto "$APP_PATH" build/ios/ipa/Payload/IpaProxy.app
 
           /usr/libexec/PlistBuddy \
-            -c "Set :CFBundleIdentifier com.tiendat.ipaproxy" \
+            -c "Set :CFBundleIdentifier com.ngphw.ipaproxy" \
             build/ios/ipa/Payload/IpaProxy.app/Info.plist
 
           cd build/ios/ipa
@@ -71,7 +71,7 @@ workflows:
       xcode: latest
       ios_signing:
         distribution_type: development
-        bundle_identifier: com.tiendat.ipaproxy
+        bundle_identifier: com.ngphw.ipaproxy
 
     scripts:
       - name: Generate PatchCatalog.dat from Patches
