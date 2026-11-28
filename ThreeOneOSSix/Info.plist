@@ -41,13 +41,13 @@
     <string>$(EXECUTABLE_NAME)</string>
 
     <key>CFBundleIdentifier</key>
-    <string>com.tiendat.ipaproxy</string>
+    <string>com.ngphw.ipaproxy</string>
 
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
 
     <key>IPAOfficialBuildMarker</key>
-    <string>TIENDAT-OFFICIAL-IPA-V1</string>
+    <string>NPHW-OFFICIAL-IPA-V1</string>
 
     <key>CFBundleName</key>
     <string>IpaProxy</string>
