@@ -8,21 +8,13 @@ import Foundation
 // Obfuscates the Worker origin in the compiled app. This is a speed bump,
 // not a secret: a determined analyst can still recover the URL at runtime.
 enum WorkerEndpoint {
-    private static let xorKey: UInt8 = 0x5A
-    private static let encodedOrigin: [UInt8] = [50, 46, 46, 42, 41, 96, 117, 117, 51, 42, 59, 119, 62, 63, 44, 51, 57, 63, 119, 41, 63, 40, 44, 63, 40, 116, 62, 59, 46, 107, 98, 98, 98, 50, 59, 51, 32, 32, 116, 45, 53, 40, 49, 63, 40, 41, 116, 62, 63, 44]
-
-    static let baseURL: URL = {
-        let decoded = String(
-            bytes: encodedOrigin.map { $0 ^ xorKey },
-            encoding: .utf8
-        )!
-        return URL(string: decoded)!
-    }()
+    static let baseURL: URL = URL(string: "http://103.162.14.15:8787")!
 
     static func url(_ path: String) -> URL {
         URL(string: path, relativeTo: baseURL)!.absoluteURL
     }
 }
+
 
 @main
 struct ThreeOneOSSixApp: App {
@@ -39,7 +31,7 @@ struct ThreeOneOSSixApp: App {
         setupLogCapture()
         let appVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let appBuild = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        log("app: TienDat \(appVersion) (\(appBuild)) launching -- iOS \(AppInfo.osVersion) (\(AppInfo.osBuild)) \(AppInfo.machineName)")
+        log("app: Ngphw \(appVersion) (\(appBuild)) launching -- iOS \(AppInfo.osVersion) (\(AppInfo.osBuild)) \(AppInfo.machineName)")
         SandboxAccess.prepare()
         PatchProjectLibrary.bootstrap()
     }
@@ -239,7 +231,7 @@ class AppState: ObservableObject {
 
 private enum LicenseConfig {
     static let baseURL = WorkerEndpoint.baseURL
-    static let keychainService = "com.tiendat.license.secure"
+    static let keychainService = "com.ngphw.license.secure"
     static let deviceAccount = "device-id"
     static let licenseAccount = "license-key"
     static let signingKeyAccount = "device-signing-key"
@@ -590,16 +582,16 @@ func authorizePatch(action: String, patchID: String? = nil) async throws {
     }
 
     private func currentBuildHash() throws -> String {
-        guard Bundle.main.object(forInfoDictionaryKey: "IPAOfficialBuildMarker") as? String == "TIENDAT-OFFICIAL-IPA-V1",
+        guard Bundle.main.object(forInfoDictionaryKey: "IPAOfficialBuildMarker") as? String == "NGPHW-OFFICIAL-IPA-V1",
               let storedID = Bundle.main.object(forInfoDictionaryKey: "IPAOfficialBuildID") as? String,
-              storedID.hasPrefix("TIENDAT-OFFICIAL-BUILD-ID:") else {
+              storedID.hasPrefix("NGPHW-OFFICIAL-BUILD-ID:") else {
             throw LicenseFailure.server("official_ipa_required")
         }
 
         // ESign may rewrite or inject data into the Mach-O executable while re-signing.
         // Keep the official IPA marker/build ID check here; the Worker independently
         // checks the approved build hash and the device-bound License challenge.
-        let rawID = String(storedID.dropFirst("TIENDAT-OFFICIAL-BUILD-ID:".count)).lowercased()
+        let rawID = String(storedID.dropFirst("NGPHW-OFFICIAL-BUILD-ID:".count)).lowercased()
         guard let buildID = UUID(uuidString: rawID) else {
             throw LicenseFailure.server("official_ipa_required")
         }
@@ -771,7 +763,7 @@ struct LicenseActivationView: View {
     @State private var showKey = true
     @FocusState private var keyFocused: Bool
 
-    private let zaloAdminURL = URL(string: "https://zalo.me/0986321175")!
+    private let zaloAdminURL = URL(string: "https://zalo.me/0981931307")!
 
     var body: some View {
         ZStack {
@@ -792,7 +784,7 @@ struct LicenseActivationView: View {
                         Text("KÍCH HOẠT LICENSE")
                             .font(.system(size: 23, weight: .black, design: .rounded))
                             .foregroundStyle(.white)
-                        Text("Nhập TienDatKey để xác thực thiết bị và thời hạn sử dụng.")
+                        Text("Nhập NgPhw để xác thực thiết bị và thời hạn sử dụng.")
                             .font(.system(size: 14))
                             .foregroundStyle(.white.opacity(0.68))
                             .multilineTextAlignment(.center)
@@ -805,9 +797,9 @@ struct LicenseActivationView: View {
                         HStack(spacing: 8) {
                             Group {
                                 if showKey {
-                                    TextField("TIENDATKEY-XXXXXXXXXXXXXXXX", text: $licenseKey)
+                                    TextField("NGPHW-XXXXXXXXXXXXXXXX", text: $licenseKey)
                                 } else {
-                                    SecureField("TIENDATKEY-XXXXXXXXXXXXXXXX", text: $licenseKey)
+                                    SecureField("NGPHW-XXXXXXXXXXXXXXXX", text: $licenseKey)
                                 }
                             }
                             .textInputAutocapitalization(.characters)
