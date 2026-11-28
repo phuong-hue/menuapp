@@ -72,7 +72,7 @@ enum PatchKeyStore {
 
     // Encrypt remote Worker packages at rest with a per-install Keychain key.
     // This protects copied cache files, but not plaintext while the app is using it.
-    private static let remoteCacheService = "com.tiendat.ipaproxy.remote-cache"
+    private static let remoteCacheService = "com.ngphw.ipaproxy.remote-cache"
     private static let remoteCacheAccount = "remote-package-key"
     private static let remoteCacheMarker = Data("IPAPROXY-SEALED-PATCH-1\\0".utf8)
 
