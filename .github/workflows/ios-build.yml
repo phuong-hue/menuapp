@@ -83,7 +83,7 @@ jobs:
       - name: Upload IPA and build products
         uses: actions/upload-artifact@v4
         with:
-          name: IpaProxy-unsigned-iOS
+          name: NGPHWxGay_Proxy_1.0.0
           path: |
             build/ios/ipa/*.ipa
             build/DerivedData/Build/Products/Release-iphoneos/*.app
