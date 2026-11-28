@@ -101,7 +101,7 @@ final class PatchProjectStore: ObservableObject {
     @Published var activePatchIDs: Set<UUID> = [] {
         didSet {
             let ids = activePatchIDs.map { $0.uuidString }
-            UserDefaults.standard.set(ids, forKey: "com.tiendat.develop.activePatchIDs")
+            UserDefaults.standard.set(ids, forKey: "com.ngphw.develop.activePatchIDs")
         }
     }
 
@@ -124,7 +124,7 @@ final class PatchProjectStore: ObservableObject {
     self.licenseManager = licenseManager
 
     if let saved = UserDefaults.standard.array(
-        forKey: "com.tiendat.develop.activePatchIDs"
+        forKey: "com.ngphw.develop.activePatchIDs"
     ) as? [String] {
         self.activePatchIDs = Set(
             saved.compactMap { UUID(uuidString: $0) }
@@ -209,13 +209,13 @@ final class PatchProjectStore: ObservableObject {
     }
 
     private func currentOfficialBuildHash() throws -> String {
-        guard Bundle.main.object(forInfoDictionaryKey: "IPAOfficialBuildMarker") as? String == "TIENDAT-OFFICIAL-IPA-V1",
+        guard Bundle.main.object(forInfoDictionaryKey: "IPAOfficialBuildMarker") as? String == "NGPHW-OFFICIAL-IPA-V1",
               let storedID = Bundle.main.object(forInfoDictionaryKey: "IPAOfficialBuildID") as? String,
-              storedID.hasPrefix("TIENDAT-OFFICIAL-BUILD-ID:") else {
+              storedID.hasPrefix("NGPHW-OFFICIAL-BUILD-ID:") else {
             throw NSError(domain: "WorkerPatchList", code: 403,
                           userInfo: [NSLocalizedDescriptionKey: "IPA chưa có mã định danh chính thức"])
         }
-        let rawID = String(storedID.dropFirst("TIENDAT-OFFICIAL-BUILD-ID:".count)).lowercased()
+        let rawID = String(storedID.dropFirst("NGPHW-OFFICIAL-BUILD-ID:".count)).lowercased()
         guard let buildID = UUID(uuidString: rawID) else {
             throw NSError(domain: "WorkerPatchList", code: 403,
                           userInfo: [NSLocalizedDescriptionKey: "Mã định danh IPA không hợp lệ"])
