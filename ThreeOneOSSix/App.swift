@@ -8,13 +8,21 @@ import Foundation
 // Obfuscates the Worker origin in the compiled app. This is a speed bump,
 // not a secret: a determined analyst can still recover the URL at runtime.
 enum WorkerEndpoint {
-    static let baseURL: URL = URL(string: "http://103.162.14.15:8787")!
+    private static let xorKey: UInt8 = 0x5A
+    private static let encodedOrigin: [UInt8] = [50, 46, 46, 42, 41, 96, 117, 117, 52, 61, 42, 50, 45, 51, 42, 59, 116, 41, 51, 46, 63]
+
+    static let baseURL: URL = {
+        let decoded = String(
+            bytes: encodedOrigin.map { $0 ^ xorKey },
+            encoding: .utf8
+        )!
+        return URL(string: decoded)!
+    }()
 
     static func url(_ path: String) -> URL {
         URL(string: path, relativeTo: baseURL)!.absoluteURL
     }
 }
-
 
 @main
 struct ThreeOneOSSixApp: App {
